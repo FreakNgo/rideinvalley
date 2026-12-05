@@ -1,0 +1,6 @@
+/freebuff-sites-build/
+node_modules/
+dist/
+shots/
+*.zip
+.DS_Store
