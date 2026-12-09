@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Sundown Rides — Open Country</title>
+    <!-- Critical styles inlined so the loader paints before any JS/CSS module loads. -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #100c0a;
+      }
+      #loader {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(90% 80% at 50% 40%, #2a1710 0%, #0d0907 100%);
+        z-index: 10;
+        font-family: Georgia, 'Times New Roman', serif;
+      }
+      #loader .mark {
+        font-size: 26px;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: rgba(255, 224, 190, 0.9);
+        text-align: center;
+      }
+      #loader .bar {
+        margin: 18px auto 0;
+        width: 168px;
+        height: 1px;
+        background: rgba(255, 210, 165, 0.16);
+        overflow: hidden;
+      }
+      #loader .bar i {
+        display: block;
+        height: 100%;
+        width: 40%;
+        background: rgba(255, 205, 150, 0.85);
+        animation: sweep 1.25s ease-in-out infinite;
+      }
+      #loader .status {
+        margin-top: 14px;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-size: 10.5px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255, 226, 196, 0.45);
+        text-align: center;
+      }
+      @keyframes sweep {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(320%);
+        }
+      }
+    </style>
+  </head>
+  <body class="home-open">
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <div id="vignette"></div>
+
+      <div id="home">
+        <div class="home-shade"></div>
+
+        <nav class="home-menu">
+          <button class="menu-item" data-action="start">Begin the ride</button>
+          <button class="menu-item" data-action="controls">Controls</button>
+          <button class="menu-item" data-action="about">About</button>
+        </nav>
+
+        <div class="home-brand">
+          <h1 class="brand-title">SUND<span class="emblem"><i></i></span>WN</h1>
+          <div class="brand-sub">Rides</div>
+        </div>
+
+        <div class="home-panel" id="panel-controls">
+          <div class="panel-card">
+            <h2>Controls</h2>
+            <div class="panel-rows">
+              <div class="row"><span class="k">W A S D</span><span class="d">walk / ride</span></div>
+              <div class="row"><span class="k">Shift</span><span class="d">sprint / gallop</span></div>
+              <div class="row"><span class="k">E</span><span class="d">mount &amp; dismount</span></div>
+              <div class="row"><span class="k">Space</span><span class="d">jump</span></div>
+              <div class="row"><span class="k">Click</span><span class="d">lock mouse to look</span></div>
+              <div class="row"><span class="k">Wheel</span><span class="d">zoom</span></div>
+            </div>
+            <button class="panel-close" data-action="close">Back</button>
+          </div>
+        </div>
+
+        <div class="home-panel" id="panel-about">
+          <div class="panel-card">
+            <h2>About</h2>
+            <p>
+              Sundown Rides is a quiet open world. Walk the meadows, cross the ponds and
+              ride the mountain trails at last light. There are no missions — only the
+              country and the horse.
+            </p>
+            <p class="fine">Rider and horse models by Polyfork, CC BY 4.0.</p>
+            <button class="panel-close" data-action="close">Back</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="hud">
+        <div id="keys">
+          <div class="row"><span class="k">W A S D</span><span class="d">walk / ride</span></div>
+          <div class="row"><span class="k">Shift</span><span class="d">sprint / gallop</span></div>
+          <div class="row"><span class="k">E</span><span class="d">mount &amp; dismount</span></div>
+          <div class="row"><span class="k">Space</span><span class="d">jump</span></div>
+          <div class="row"><span class="k">Click</span><span class="d">lock mouse to look</span></div>
+          <div class="row"><span class="k">Wheel</span><span class="d">zoom</span></div>
+        </div>
+
+        <div id="look-hint">Click to look around &middot; Esc to release</div>
+        <div id="prompt" class="hidden">Press <b>E</b> to ride</div>
+        <div id="gait" class="hidden">Walk</div>
+      </div>
+
+      <div id="loader">
+        <div class="inner">
+          <div class="mark">Sundown Rides</div>
+          <div class="bar"><i></i></div>
+          <div class="status" id="loader-status">Starting up…</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
